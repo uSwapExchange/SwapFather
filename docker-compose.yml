@@ -17,7 +17,7 @@ services:
       - FLEET_TOKEN_KEY=${FLEET_TOKEN_KEY}
       - ADMIN_USER_IDS=${ADMIN_USER_IDS}
       - MAX_BOTS_PER_OWNER=${MAX_BOTS_PER_OWNER:-10}
-      - SUPPORT_HANDLE=${SUPPORT_HANDLE:-@maintenance}
+      - SUPPORT_HANDLE=${SUPPORT_HANDLE:-@uSwapProtocol}
       - DATABASE_PATH=/app/data/bestb4u.db
     volumes:
       - b4u_data:/app/data

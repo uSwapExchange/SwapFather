@@ -548,7 +548,7 @@ export function registerHandlers(bot: Bot, tenant: Tenant) {
     runUi(ctx, (u) =>
       showScreen(
         u,
-        screens.renderHelp(u.t, u.tenant.brandName, u.tenant.supportHandle ?? "@maintenance"),
+        screens.renderHelp(u.t, u.tenant.brandName, u.tenant.supportHandle ?? "@uSwapProtocol"),
         { newMessage: true },
       ),
     ),
@@ -674,7 +674,7 @@ function makeHandleCallback(tenant: Tenant, runUi: RunUi) {
         u.s.screen = "help";
         return showScreen(
           u,
-          screens.renderHelp(u.t, u.tenant.brandName, u.tenant.supportHandle ?? "@maintenance"),
+          screens.renderHelp(u.t, u.tenant.brandName, u.tenant.supportHandle ?? "@uSwapProtocol"),
         );
       case "lg": {
         if (!arg) {

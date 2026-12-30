@@ -503,14 +503,14 @@ export function registerFather(bot: Bot, fleet: Fleet, opts: FatherOptions = {})
               "",
               "<b>$20/month or $250 lifetime per bot</b>",
               "",
-              `Contact @hiss and send them <code>@${esc(row.bot_username)}</code> to activate it.`,
+              `Contact @jammies and send them <code>@${esc(row.bot_username)}</code> to activate it.`,
               "",
               "<i>uSwap still powers payments and fulfillment behind the scenes.</i>",
               "",
               'Or, <a href="https://github.com/uSwapExchange/SwapFather">host it yourself for free</a> with the open-source SwapFather.',
             ].join("\n"),
             keyboard: [
-              [{ text: "💬 Contact @hiss", url: "https://t.me/hiss" }],
+              [{ text: "💬 Contact @jammies", url: "https://t.me/jammies" }],
               [{ text: "⌨️ Host it yourself — free", url: "https://github.com/uSwapExchange/SwapFather" }],
               [btn("‹ Back", `t:${id}`)],
             ],
@@ -887,7 +887,7 @@ export function registerFather(bot: Bot, fleet: Fleet, opts: FatherOptions = {})
   async function askSupport(f: Fctx) {
     f.s.awaiting = "support";
     return show(f, {
-      text: "💬 <b>Support contact</b>\n\nSend the @username your buyers should contact for help, or skip to use uSwap support (@maintenance).",
+      text: "💬 <b>Support contact</b>\n\nSend the @username your buyers should contact for help, or skip to use uSwap support (@uSwapProtocol).",
       keyboard: [[btn("⏭ Skip", "ss")]],
     });
   }
@@ -936,7 +936,7 @@ export function registerFather(bot: Bot, fleet: Fleet, opts: FatherOptions = {})
       `Brand: <b>${esc(d.brand ?? d.botName)}</b>`,
       `Type: ${modeLabel}`,
       ...(mode === "swap" ? [] : [`Catalog: ${esc(cats)}`]),
-      `Support: ${esc(d.support ?? "@maintenance")}`,
+      `Support: ${esc(d.support ?? "@uSwapProtocol")}`,
       `Payouts: ${d.registered ? `✅ code <code>${esc(d.code ?? "")}</code>` : "not set up — you can add them later"}`,
     ];
     const keyboard: Keyboard = [[btn("🚀 Launch my bot", "L", "success")]];
@@ -1042,7 +1042,7 @@ export function registerFather(bot: Bot, fleet: Fleet, opts: FatherOptions = {})
       `Status: ${row.status === "active" ? "🟢 live" : "⏸ paused"}`,
       `Type: ${mode === "shop" ? "🛍 Shop" : mode === "swap" ? "🔄 Swap" : "🛍 + 🔄 Both"}`,
       ...(mode === "swap" ? [] : [`Catalog: ${families ? esc(families.join(", ")) : "Everything"}`]),
-      `Support: ${esc(row.support_handle ?? "@maintenance")}`,
+      `Support: ${esc(row.support_handle ?? "@uSwapProtocol")}`,
       `Welcome: ${row.welcome_text ? "✏️ custom" : "default"}`,
       `Payouts: ${row.creator_code ? `✅ <code>${esc(row.creator_code)}</code>` : "not set up"}`,
       `Orders: ${orders.total} (${orders.completed} delivered)`,
